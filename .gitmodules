@@ -1,0 +1,9 @@
+[submodule "third/llama"]
+	path = third/llama
+	url = https://github.com/ggml-org/llama.cpp.git
+[submodule "third/xcap"]
+	path = third/xcap
+	url = https://github.com/nashaofu/xcap
+[submodule "third/scran"]
+	path = third/scran
+	url = https://github.com/iciclejj/scran
