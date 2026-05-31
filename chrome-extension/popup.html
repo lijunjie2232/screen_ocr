@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyOCR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup-body">
+  <div class="container">
+    <header class="header">
+      <div class="header-top">
+        <h1>📷 MyOCR</h1>
+        <div class="server-status">
+          <label for="server-url">Server:</label>
+          <input type="text" id="server-url" value="http://localhost:11434" placeholder="http://localhost:11434">
+          <span id="connection-indicator" class="indicator offline">●</span>
+        </div>
+      </div>
+      <div class="header-settings">
+        <div class="setting-group">
+          <label for="model-name">Model:</label>
+          <input type="text" id="model-name" value="glm-ocr:q8_0" placeholder="glm-ocr:q8_0">
+        </div>
+        <div class="setting-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="hide-during-capture" checked>
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-text">Hide during capture</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="auto-copy-result" checked>
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-text">Auto copy result</span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <button id="capture-btn" class="btn btn-primary">
+        <span class="btn-icon">📷</span> Capture Area
+      </button>
+      <button id="paste-file-btn" class="btn btn-secondary">
+        <span class="btn-icon">📁</span> Open File
+      </button>
+      <button id="paste-clipboard-btn" class="btn btn-secondary">
+        <span class="btn-icon">📋</span> Paste
+      </button>
+      <input type="file" id="file-input" accept="image/*" hidden>
+    </div>
+
+    <div class="content">
+      <div class="image-panel">
+        <div class="panel-header">
+          <span>Image</span>
+          <button id="clear-btn" class="btn-small" hidden>Clear</button>
+        </div>
+        <div id="image-container" class="image-container">
+          <div id="drop-zone" class="drop-zone">
+            <p>Drop image here or use buttons above</p>
+            <p class="hint">Supports: PNG, JPG, GIF, BMP, WebP</p>
+          </div>
+          <img id="preview-image" class="preview-image" hidden>
+          <canvas id="selection-canvas" class="selection-canvas" hidden></canvas>
+        </div>
+      </div>
+
+      <div class="result-panel">
+        <div class="panel-header">
+          <span>Recognized Text</span>
+          <button id="copy-btn" class="btn-small" hidden>Copy</button>
+        </div>
+        <div id="result-container" class="result-container">
+          <p id="placeholder" class="placeholder">No text recognized yet</p>
+          <div id="result-text" class="result-text" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="loading" class="loading" hidden>
+      <div class="spinner"></div>
+      <span>Processing image...</span>
+    </div>
+
+    <div class="debug-section">
+      <label class="debug-toggle">
+        <input type="checkbox" id="show-debug-log">
+        Show Debug Log
+      </label>
+      <div id="debug-log-container" class="debug-log-container" hidden>
+        <pre id="debug-log"></pre>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span id="status-text">Ready</span>
+    </footer>
+  </div>
+
+  <script src="axios.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
