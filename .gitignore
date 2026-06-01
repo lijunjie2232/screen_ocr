@@ -1,0 +1,38 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.tox/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Qt-related
+*.ui.py
+*.qrc.py
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+
+# Model files
+models/*.gguf
+models/*.bin
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+
+# Logs
+*.log

@@ -1,0 +1,1 @@
+docker run --gpus all -p 11434:8080 -v ./models:/models ghcr.io/ggml-org/llama.cpp:server-cuda -m /models/GLM-OCR-Q8_0.gguf --port 8080 --host 0.0.0.0 --no-jinja # --chat-template-file /models/chat_template.jinja
